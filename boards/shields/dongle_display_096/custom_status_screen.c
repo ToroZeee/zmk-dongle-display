@@ -46,7 +46,7 @@ static struct zmk_widget_wpm_status wpm_status_widget;
 lv_style_t global_style;
 
 lv_obj_t *zmk_display_status_screen() {
-    const struct gpio_dt_spec bl = GPIO_DT_SPEC_GET(DT_NODELABEL(disp_bl), gpios);
+    const struct gpio_dt_spec bl = GPIO_DT_SPEC_GET(DT_NODELABEL(disp_bl_096), gpios);
     if (gpio_is_ready_dt(&bl)) {
         gpio_pin_configure_dt(&bl, GPIO_OUTPUT_ACTIVE);
     }
