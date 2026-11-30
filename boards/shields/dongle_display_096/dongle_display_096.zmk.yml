@@ -1,0 +1,6 @@
+file_format: "1"
+id: dongle_display_096
+name: dongle_display_096
+type: shield
+url: https://github.com/torozeee/zmk-dongle-display
+requires: 
