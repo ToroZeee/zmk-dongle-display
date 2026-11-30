@@ -11,7 +11,7 @@
    };
 
    aliases {
-      backlight = &disp_bl;
+      backlight = &disp_bl_096;
    };
 };
 
