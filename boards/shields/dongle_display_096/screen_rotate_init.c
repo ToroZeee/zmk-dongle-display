@@ -34,4 +34,5 @@ int disp_set_orientation(void)
 	return 0;
 }
 
-SYS_INIT(disp_set_orientation, APPLICATION, 40);
+//SYS_INIT(disp_set_orientation, APPLICATION, 40);
+SYS_INIT(disp_set_orientation, POST_KERNEL, 99);
