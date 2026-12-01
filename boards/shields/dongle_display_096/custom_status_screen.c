@@ -47,16 +47,16 @@ static struct zmk_widget_wpm_status wpm_status_widget;
 lv_style_t global_style;
 
 lv_obj_t *zmk_display_status_screen() {
-    const struct device *display = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
-    if (device_is_ready(display)) {
+    //const struct device *display = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
+    //if (device_is_ready(display)) {
     //#ifdef CONFIG_DONGLE_SCREEN_HORIZONTAL
     //    int ret = display_set_orientation(display, DISPLAY_ORIENTATION_NORMAL);
-        int ret = display_set_orientation(display, DISPLAY_ORIENTATION_ROTATED_180);
+    //    int ret = display_set_orientation(display, DISPLAY_ORIENTATION_ROTATED_180);
     //#else
-        //int ret = display_set_orientation(display, DISPLAY_ORIENTATION_ROTATED_90);
-        int ret = display_set_orientation(display, DISPLAY_ORIENTATION_ROTATED_270);
+    //    int ret = display_set_orientation(display, DISPLAY_ORIENTATION_ROTATED_90);
+    //    int ret = display_set_orientation(display, DISPLAY_ORIENTATION_ROTATED_270);
     //#endif
-    }
+    //}
 
     const struct gpio_dt_spec bl = GPIO_DT_SPEC_GET(DT_NODELABEL(disp_bl_096), gpios);
     if (gpio_is_ready_dt(&bl)) {
