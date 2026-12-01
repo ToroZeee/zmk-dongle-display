@@ -85,7 +85,7 @@ choice ZMK_DISPLAY_WORK_QUEUE
 endchoice
 
 config LV_Z_MEM_POOL_SIZE
-    default 16384
+    default 49152
 
 config LV_Z_VDB_SIZE
     default 100
