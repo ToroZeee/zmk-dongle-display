@@ -7,6 +7,14 @@ choice ZMK_DISPLAY_STATUS_SCREEN
     default ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
 endchoice
 
+config DONGLE_SCREEN_HORIZONTAL
+    bool "Horizontal display 90 degrees"
+    default n
+
+config DONGLE_SCREEN_FLIPPED
+    bool "Flip display 180 degrees"
+    default n
+
 config ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
     select LV_USE_LABEL
     select LV_USE_IMAGE
@@ -32,10 +40,6 @@ config ST7789V
 # (省略された標準ウィジェット設定等はモジュールのKconfigに準じます)
 
 config LV_Z_DOUBLE_VDB
-    default n
-
-config DONGLE_DISPLAY_FLIPPED
-    bool "Flip display 180 degrees"
     default n
 
 config ZMK_DONGLE_DISPLAY_DONGLE_BATTERY
