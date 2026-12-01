@@ -14,6 +14,7 @@
 #include "widgets/wpm_status.h"
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/drivers/display.h>
 
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
@@ -46,6 +47,15 @@ static struct zmk_widget_wpm_status wpm_status_widget;
 lv_style_t global_style;
 
 lv_obj_t *zmk_display_status_screen() {
+    const struct device *display = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
+    if (device_is_ready(display)) {
+    #ifdef CONFIG_DONGLE_DISPLAY_FLIPPED
+        display_set_orientation(display, DISPLAY_ORIENTATION_ROTATED_90);
+    #else
+        display_set_orientation(display, DISPLAY_ORIENTATION_ROTATED_270);
+    #endif
+    }
+
     const struct gpio_dt_spec bl = GPIO_DT_SPEC_GET(DT_NODELABEL(disp_bl_096), gpios);
     if (gpio_is_ready_dt(&bl)) {
         gpio_pin_configure_dt(&bl, GPIO_OUTPUT_ACTIVE);
