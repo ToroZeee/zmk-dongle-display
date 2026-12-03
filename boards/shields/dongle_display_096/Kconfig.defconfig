@@ -82,12 +82,15 @@ config ZMK_DONGLE_DISPLAY_WPM_DISABLED_LAYERS
     string "Layers in which the widget is disabled, comma separated"
     default ""
 
+#choice ZMK_DISPLAY_WORK_QUEUE
+#    default ZMK_DISPLAY_WORK_QUEUE_DEDICATED
+#endchoice
 choice ZMK_DISPLAY_WORK_QUEUE
-    default ZMK_DISPLAY_WORK_QUEUE_DEDICATED
+    default ZMK_DISPLAY_WORK_QUEUE_MAIN
 endchoice
 
 config LV_Z_MEM_POOL_SIZE
-    default 16384
+    default 8192
 
 config LV_Z_VDB_SIZE
     default 100
