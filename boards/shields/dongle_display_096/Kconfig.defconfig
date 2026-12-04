@@ -24,7 +24,7 @@ config ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
     select LV_USE_LINE 
     select LV_FONT_UNSCII_8
     select ZMK_WPM
-    imply ZMK_HID_INDICATORS
+    #imply ZMK_HID_INDICATORS
 
 # 1.47インチではなく0.96インチ用のドライバ設定とST7789有効化
 config SPI
